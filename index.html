@@ -215,24 +215,73 @@ section{position:relative;padding:96px 0;z-index:1}
 /* Certification Icons - Transparent Background */
 
 /* Keep Original Certification Card Design */
+
+/* CERTIFICATIONS - 4 ICONS PER ROW */
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px 25px;
+}
+
+/* Certificate Item */
+.cert {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+    padding: 20px 10px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    transition: transform 0.3s ease;
+}
+
+.cert:hover {
+    transform: translateY(-7px);
+}
+
+/* Original Color Icons */
 .cert-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
 }
 
-.cert-icon img {
-    width: 42px;
-    height: 42px;
+.cert-icon img,
+.cert-icon svg {
+    width: 58px;
+    height: 58px;
     object-fit: contain;
-    display: block;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
+}
+
+/* Certificate Text */
+.cert h3 {
+    font-size: 15px;
+    text-align: center;
+}
+
+.cert .issuer,
+.cert .yr {
+    text-align: center;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .cert-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .cert-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 /* 12. CONTACT */
